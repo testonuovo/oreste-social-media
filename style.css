@@ -1,0 +1,659 @@
+
+/* =================================
+   RESET E IMPOSTAZIONI GENERALI
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f6f1;
+    color: #242424;
+    line-height: 1.7;
+}
+
+:root {
+    --nero: #202020;
+    --nero-chiaro: #292929;
+    --avorio: #f8f6f1;
+    --oro: #c5a15b;
+    --oro-chiaro: #d2b477;
+    --grigio: #666;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background: var(--nero);
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border-bottom: 2px solid var(--oro);
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border: 1px solid var(--oro);
+    color: var(--oro-chiaro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.header-nome {
+    text-align: left;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.header p {
+    color: var(--oro-chiaro);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+
+/* =================================
+   MENU
+================================= */
+
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nero-chiaro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--oro);
+}
+
+.menu a {
+    color: var(--avorio);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.menu a:hover,
+.menu a.active-link {
+    color: var(--oro-chiaro);
+}
+
+
+/* =================================
+   SISTEMA DI NAVIGAZIONE
+================================= */
+
+main > section {
+    display: none;
+}
+
+main > section.active {
+    display: block;
+}
+
+main > section#home.active {
+    display: flex;
+}
+
+
+/* =================================
+   ELEMENTI GENERALI DELLE SEZIONI
+================================= */
+
+.sezione {
+    padding: 90px 8%;
+    text-align: center;
+    min-height: 70vh;
+}
+
+.sottotitolo {
+    display: block;
+    color: #a17c3c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.sezione h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.sezione-intro {
+    max-width: 680px;
+    margin: 0 auto 45px;
+    color: var(--grigio);
+}
+
+
+/* =================================
+   HOME
+================================= */
+
+#home {
+    min-height: 78vh;
+    padding: 75px 8%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: var(--avorio);
+}
+
+.home-contenuto {
+    flex: 1;
+    max-width: 700px;
+}
+
+#home h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+#home h2 span {
+    display: block;
+    color: #a17c3c;
+}
+
+.home-contenuto > p {
+    max-width: 570px;
+    color: var(--grigio);
+    font-size: 17px;
+}
+
+.home-pulsanti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.pulsante {
+    display: inline-block;
+    padding: 13px 23px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.pulsante-oro {
+    background: var(--oro);
+    color: var(--nero);
+}
+
+.pulsante-oro:hover {
+    background: #b18b48;
+}
+
+.pulsante-outline {
+    border: 1px solid var(--nero);
+    color: var(--nero);
+}
+
+.pulsante-outline:hover {
+    background: var(--nero);
+    color: white;
+}
+
+.home-monogramma {
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+    background: var(--nero);
+    border: 2px solid var(--oro);
+    outline: 1px solid var(--oro);
+    outline-offset: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--oro-chiaro);
+}
+
+.home-monogramma span {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    letter-spacing: 5px;
+}
+
+.home-monogramma small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+
+/* =================================
+   CHI SONO
+================================= */
+
+.chi-sono-contenuto {
+    max-width: 1000px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    gap: 55px;
+    text-align: left;
+}
+
+.iniziali {
+    min-height: 280px;
+    background: var(--nero);
+    color: var(--oro-chiaro);
+    border: 2px solid var(--oro);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 65px;
+    letter-spacing: 5px;
+}
+
+.iniziali span {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+.presentazione h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.presentazione p {
+    color: var(--grigio);
+    margin-bottom: 17px;
+}
+
+
+/* =================================
+   SERVIZI
+================================= */
+
+.servizi-griglia {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.servizio-card {
+    background: white;
+    padding: 32px 25px;
+    border: 1px solid #e5dfd3;
+    border-bottom: 3px solid var(--oro);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.servizio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.servizio-numero {
+    color: #b08d4b;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.servizio-card h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.servizio-card p {
+    color: var(--grigio);
+    font-size: 14px;
+}
+
+
+/* =================================
+   PORTFOLIO
+================================= */
+
+.portfolio-griglia {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.portfolio-card {
+    background: white;
+    border: 1px solid #e5dfd3;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+}
+
+.portfolio-immagine {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 4px;
+}
+
+.portfolio-beauty {
+    background: #e9dfd5;
+    color: #79664f;
+}
+
+.portfolio-grafica {
+    background: #242424;
+    color: var(--oro-chiaro);
+}
+
+.portfolio-ai {
+    background: #e3e5e8;
+    color: #303d55;
+}
+
+.portfolio-testo {
+    padding: 25px;
+}
+
+.categoria {
+    color: #a17c3c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.portfolio-testo h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.portfolio-testo p {
+    color: var(--grigio);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.portfolio-testo a {
+    color: #9a7639;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.portfolio-testo a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   CONSIGLI SOCIAL
+================================= */
+
+.consigli-griglia {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.consiglio-card {
+    background: white;
+    border-left: 3px solid var(--oro);
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.consiglio-numero {
+    color: #a17c3c;
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.consiglio-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.consiglio-card p {
+    color: var(--grigio);
+    font-size: 14px;
+}
+
+.nota-consigli {
+    color: #888;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+
+/* =================================
+   CONTATTI
+================================= */
+
+.contatti {
+    background: var(--nero);
+    color: white;
+}
+
+.contatti h2 {
+    color: white;
+}
+
+.contatti > p {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    color: #ccc;
+}
+
+.contatti-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px 25px;
+    border: 1px solid var(--oro);
+}
+
+.contatti-iniziali {
+    display: inline-flex;
+    width: 80px;
+    height: 80px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--oro);
+    color: var(--oro-chiaro);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.contatti-box h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.contatti-box p {
+    color: var(--oro-chiaro);
+    font-size: 13px;
+}
+
+.contatti-invito {
+    display: block;
+    color: #ddd;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background: #151515;
+    color: #aaa;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 12px;
+}
+
+footer p + p {
+    color: var(--oro-chiaro);
+    margin-top: 5px;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+
+    .servizi-griglia,
+    .portfolio-griglia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-monogramma {
+        width: 210px;
+        height: 210px;
+    }
+
+    .chi-sono-contenuto {
+        grid-template-columns: 220px 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 20px 10px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+        font-size: 19px;
+    }
+
+    .menu {
+        gap: 12px 18px;
+        padding: 14px 8px;
+    }
+
+    .menu a {
+        font-size: 10px;
+    }
+
+    #home {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .home-contenuto {
+        text-align: center;
+    }
+
+    .home-contenuto > p {
+        font-size: 15px;
+    }
+
+    .home-pulsanti {
+        justify-content: center;
+    }
+
+    .home-monogramma {
+        width: 180px;
+        height: 180px;
+    }
+
+    .home-monogramma span {
+        font-size: 48px;
+    }
+
+    .sezione {
+        padding: 65px 7%;
+    }
+
+    .sezione h2 {
+        font-size: 32px;
+    }
+
+    .chi-sono-contenuto {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .iniziali {
+        min-height: 200px;
+    }
+
+    .servizi-griglia,
+    .portfolio-griglia,
+    .consigli-griglia {
+        grid-template-columns: 1fr;
+    }
+
+}
